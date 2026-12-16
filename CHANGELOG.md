@@ -3,6 +3,11 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v0.7.0 · M4 · Clientes, vehículos y plan de flota
+
+P08 lista y ficha del cliente con vehículos, plan de flota (descuento 0 a 30 %, límite y días de crédito,
+solo gerencia), saldo pendiente, crédito disponible y anonimización de datos (Ley 172-13). (HU-09)
+
 ## v0.6.0 · M5 · M6 · Cotizaciones, venta en el mostrador y cobro
 
 P06 mostrador en modo cotización y venta: cliente opcional, vehículo, líneas de productos, gomas usadas

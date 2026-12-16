@@ -35,6 +35,12 @@ Route::middleware(['auth', 'rol'])->group(function () {
     // M3 · Servicios y precios
     Route::get('/servicios', Livewire\Servicios\ServiciosYPrecios::class)->middleware('rol:GERENCIA')->name('servicios');
 
+    // M4 · Clientes, vehículos y plan de flota
+    Route::middleware('rol:GERENCIA,CAJERO,VENDEDOR')->group(function () {
+        Route::get('/clientes', Livewire\Clientes\ListaClientes::class)->name('clientes');
+        Route::get('/clientes/{cliente}', Livewire\Clientes\FichaCliente::class)->name('clientes.ver');
+    });
+
     // M5 · Cotizaciones
     Route::middleware('rol:GERENCIA,VENDEDOR')->group(function () {
         Route::get('/cotizaciones', Livewire\Cotizaciones\ListaCotizaciones::class)->name('cotizaciones');
