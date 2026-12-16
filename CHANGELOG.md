@@ -3,6 +3,11 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v0.9.0 · M8 · Cuentas por cobrar de flota
+
+Cuentas por cobrar con saldo, vencidas resaltadas y registro de abonos; la cuenta queda SALDADA
+con el último abono. (HU-10)
+
 ## v0.8.0 · M7 · Monitor de e-CF y contingencia
 
 Monitor con pendientes, rechazados y reintentos, ventas cerradas sin e-CF, aviso de contingencia y
