@@ -3,6 +3,12 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v0.2.0 · Base de datos: migraciones, enums, modelos y datos de prueba
+
+21 migraciones en el orden de las llaves foráneas: 18 tablas y 2 vistas de csg_gestion_mysql8.sql,
+con sus CHECK, índices únicos y nombres de restricción. Enums, modelos con sus relaciones,
+seeders con los datos de prueba del script y factories para Pest.
+
 ## v0.1.0 · Proyecto base de CSG Gestión
 
 Laravel 13 con Livewire 4, Tailwind 4 (fuente Archivo, azul #0A0A82, amarillo #FFD400), Sanctum y Pest.
