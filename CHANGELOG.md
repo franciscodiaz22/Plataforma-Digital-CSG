@@ -3,6 +3,12 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v1.0.0 · Versión 1.0: pruebas de flujo completo y documentación
+
+Pruebas de acceso por rol (403), recorrido de todas las pantallas por rol y lectura del QR.
+README con la puesta en marcha, usuarios de prueba, comandos y API. Hook de versiones para los
+próximos commits.
+
 ## v0.11.0 · M9 · Panel del día por rol
 
 P02 con vendido y cobrado hoy, e-CF pendientes, cuentas vencidas, cotizaciones abiertas, productos bajo

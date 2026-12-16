@@ -1,0 +1,28 @@
+#!/bin/sh
+# Cada commit es una nueva versión: crea la etiqueta siguiente (vX.Y.Z+1).
+# Para subir versión menor o mayor, pon [menor] o [mayor] en el mensaje del commit.
+# Activar una vez por clon:  git config core.hooksPath .githooks && git config push.followTags true
+
+# No versionar commits corregidos con --amend ni los que rehace un rebase.
+case "$(git reflog -1 --format=%gs 2>/dev/null)" in
+  "commit (amend)"*|rebase*) exit 0 ;;
+esac
+# Si el commit ya tiene etiqueta, no hacer nada.
+git describe --exact-match --tags HEAD >/dev/null 2>&1 && exit 0
+
+ultima=$(git describe --tags --abbrev=0 --match 'v[0-9]*' HEAD^ 2>/dev/null || echo v0.0.0)
+version=${ultima#v}
+mayor=$(echo "$version" | cut -d. -f1)
+menor=$(echo "$version" | cut -d. -f2)
+parche=$(echo "$version" | cut -d. -f3)
+mensaje=$(git log -1 --format=%B)
+
+case "$mensaje" in
+  *"[mayor]"*) mayor=$((mayor + 1)); menor=0; parche=0 ;;
+  *"[menor]"*) menor=$((menor + 1)); parche=0 ;;
+  *) parche=$((parche + 1)) ;;
+esac
+
+nueva="v$mayor.$menor.$parche"
+git tag -a "$nueva" -m "$(git log -1 --format=%s)"
+echo "Versión $nueva"
