@@ -3,6 +3,12 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v0.10.0 · M10 · API de disponibilidad para el portal
+
+GET /api/v1/disponibilidad?ancho=&perfil=&rin= sobre v_disponible_por_medida, protegida con token de
+Sanctum de solo lectura para «CSG Conector» y límite de 60 peticiones por minuto. Comando
+csg:token-portal y emisión del token desde Usuarios. (HU-01)
+
 ## v0.9.0 · M8 · Cuentas por cobrar de flota
 
 Cuentas por cobrar con saldo, vencidas resaltadas y registro de abonos; la cuenta queda SALDADA
