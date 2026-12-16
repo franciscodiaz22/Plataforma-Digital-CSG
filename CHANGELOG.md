@@ -3,6 +3,11 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v0.11.0 · M9 · Panel del día por rol
+
+P02 con vendido y cobrado hoy, e-CF pendientes, cuentas vencidas, cotizaciones abiertas, productos bajo
+el mínimo y trabajos del técnico, según el rol. Reemplaza el panel provisional. (HU-12)
+
 ## v0.10.0 · M10 · API de disponibilidad para el portal
 
 GET /api/v1/disponibilidad?ancho=&perfil=&rin= sobre v_disponible_por_medida, protegida con token de

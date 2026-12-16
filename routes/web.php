@@ -14,9 +14,9 @@ Route::middleware('guest')->group(function () {
 Route::post('/logout', [LoginController::class, 'salir'])->middleware('auth')->name('logout');
 
 Route::middleware(['auth', 'rol'])->group(function () {
-    // Panel provisional: el panel por rol llega con el M9
+    // M9 · P02 Panel del día (todos los roles)
     Route::redirect('/', '/panel');
-    Route::view('/panel', 'panel-provisional')->name('panel');
+    Route::get('/panel', Livewire\Panel\PanelDelDia::class)->name('panel');
 
     // M2 · Inventario por medida
     Route::get('/inventario', Livewire\Inventario\InventarioPorMedida::class)->name('inventario');
