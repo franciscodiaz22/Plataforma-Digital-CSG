@@ -3,6 +3,14 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v0.6.0 · M5 · M6 · Cotizaciones, venta en el mostrador y cobro
+
+P06 mostrador en modo cotización y venta: cliente opcional, vehículo, líneas de productos, gomas usadas
+y servicios, descuento de flota automático. P07 cobro con varios métodos, devuelta, venta a crédito con
+cuenta por cobrar y emisión del e-CF por cola (EnviarEcfJob, proveedor de pruebas). La venta, sus líneas,
+la salida de inventario y el estado de las gomas usadas van en una sola transacción. Cotizaciones que
+reservan gomas usadas y vencen solas. Anulación de ventas para gerencia. (HU-05, HU-06, HU-07, HU-08)
+
 ## v0.5.0 · M3 · Servicios y precios por tipo de vehículo
 
 P09 matriz servicio × tipo de vehículo, alta de servicios y tipos, PrecioService. (HU-11)

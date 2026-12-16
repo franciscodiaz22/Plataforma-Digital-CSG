@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnularVentaController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\QrController;
 use App\Livewire;
@@ -33,6 +34,22 @@ Route::middleware(['auth', 'rol'])->group(function () {
 
     // M3 · Servicios y precios
     Route::get('/servicios', Livewire\Servicios\ServiciosYPrecios::class)->middleware('rol:GERENCIA')->name('servicios');
+
+    // M5 · Cotizaciones
+    Route::middleware('rol:GERENCIA,VENDEDOR')->group(function () {
+        Route::get('/cotizaciones', Livewire\Cotizaciones\ListaCotizaciones::class)->name('cotizaciones');
+        Route::get('/cotizaciones/nueva', Livewire\Ventas\Mostrador::class)->name('cotizaciones.nueva');
+    });
+    Route::get('/cotizaciones/{cotizacion}', Livewire\Cotizaciones\VerCotizacion::class)
+        ->middleware('rol:GERENCIA,VENDEDOR,CAJERO')->name('cotizaciones.ver');
+
+    // M6 · Ventas y cobro
+    Route::middleware('rol:GERENCIA,CAJERO')->group(function () {
+        Route::get('/ventas', Livewire\Ventas\ListaVentas::class)->name('ventas');
+        Route::get('/ventas/nueva', Livewire\Ventas\Mostrador::class)->name('ventas.nueva');
+        Route::get('/ventas/{venta}/cobro', Livewire\Ventas\Cobro::class)->name('ventas.cobro');
+    });
+    Route::post('/ventas/{venta}/anular', AnularVentaController::class)->middleware('rol:GERENCIA')->name('ventas.anular');
 
     // M1 · Usuarios
     Route::get('/usuarios', Livewire\Usuarios\GestionUsuarios::class)->middleware('rol:GERENCIA')->name('usuarios');
