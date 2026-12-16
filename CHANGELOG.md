@@ -3,6 +3,13 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v0.4.0 · M2 · Inventario por medida y gomas usadas con QR
+
+P03 inventario con búsqueda en vivo por ancho, perfil y rin y alerta bajo el mínimo; P05 gomas nuevas
+y repuestos con entradas y ajustes; P04 goma usada con código CSG-000000, etiqueta imprimible y lector
+de QR con la cámara; ruta /qr/{codigo}; historial de movimientos. Todo cambio pasa por InventarioService.
+(HU-02, HU-03, HU-04)
+
 ## v0.3.0 · M1 · Acceso por rol y gestión de usuarios
 
 Inicio de sesión con correo y contraseña (P01), middleware rol:..., policies por modelo

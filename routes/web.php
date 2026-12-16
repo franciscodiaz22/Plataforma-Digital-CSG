@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\QrController;
 use App\Livewire;
 use Illuminate\Support\Facades\Route;
 
@@ -15,6 +16,20 @@ Route::middleware(['auth', 'rol'])->group(function () {
     // Panel provisional: el panel por rol llega con el M9
     Route::redirect('/', '/panel');
     Route::view('/panel', 'panel-provisional')->name('panel');
+
+    // M2 · Inventario por medida
+    Route::get('/inventario', Livewire\Inventario\InventarioPorMedida::class)->name('inventario');
+    Route::get('/qr/{codigo}', [QrController::class, 'ver'])->name('qr.ver');
+    Route::get('/inventario/usadas/{gomaUsada}', Livewire\Inventario\GomaUsadaForm::class)
+        ->whereNumber('gomaUsada')->name('inventario.usadas.ver');
+    Route::get('/inventario/usadas/{gomaUsada}/etiqueta', [QrController::class, 'etiqueta'])->name('inventario.usadas.etiqueta');
+
+    Route::middleware('rol:GERENCIA,ALMACEN')->group(function () {
+        Route::get('/inventario/productos/nuevo', Livewire\Inventario\ProductoForm::class)->name('inventario.productos.nuevo');
+        Route::get('/inventario/productos/{producto}/editar', Livewire\Inventario\ProductoForm::class)->name('inventario.productos.editar');
+        Route::get('/inventario/usadas/nueva', Livewire\Inventario\GomaUsadaForm::class)->name('inventario.usadas.nueva');
+        Route::get('/inventario/movimientos', Livewire\Inventario\HistorialMovimientos::class)->name('inventario.movimientos');
+    });
 
     // M1 · Usuarios
     Route::get('/usuarios', Livewire\Usuarios\GestionUsuarios::class)->middleware('rol:GERENCIA')->name('usuarios');
