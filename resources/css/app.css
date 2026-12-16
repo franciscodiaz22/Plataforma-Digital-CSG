@@ -1,0 +1,46 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../../app';
+
+/* Línea gráfica de CSG: fuente Archivo, azul #0A0A82, amarillo #FFD400 */
+@theme {
+    --font-sans: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+    --color-csg-azul: #0A0A82;
+    --color-csg-azul-700: #08086a;
+    --color-csg-azul-50: #ececfb;
+    --color-csg-amarillo: #FFD400;
+    --color-csg-amarillo-50: #fff8cc;
+}
+
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-csg-amarillo disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primario { @apply btn bg-csg-azul text-white hover:bg-csg-azul-700; }
+@utility btn-amarillo { @apply btn bg-csg-amarillo text-csg-azul hover:brightness-95; }
+@utility btn-secundario { @apply btn border border-slate-300 bg-white text-slate-700 hover:bg-slate-50; }
+@utility btn-peligro { @apply btn bg-red-600 text-white hover:bg-red-700; }
+@utility btn-chico { @apply px-2.5 py-1 text-xs; }
+
+@utility campo {
+    @apply block w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm shadow-sm placeholder:text-slate-400 focus:border-csg-azul focus:ring-2 focus:ring-csg-azul/20 focus:outline-none disabled:bg-slate-100;
+}
+@utility campo-error { @apply border-red-500 focus:border-red-500 focus:ring-red-500/20; }
+@utility etiqueta { @apply mb-1 block text-xs font-semibold tracking-wide text-slate-600 uppercase; }
+@utility tarjeta { @apply rounded-xl border border-slate-200 bg-white shadow-sm; }
+@utility enlace { @apply font-medium text-csg-azul hover:underline; }
+
+@layer components {
+    .tabla { @apply w-full text-left text-sm; }
+    .tabla thead th { @apply bg-slate-50 px-3 py-2 text-xs font-semibold tracking-wide text-slate-500 uppercase; }
+    .tabla tbody td { @apply border-t border-slate-100 px-3 py-2 align-middle; }
+    .tabla tbody tr:hover td { @apply bg-slate-50/60; }
+}
+
+[x-cloak] { display: none !important; }
+
+@media print {
+    .no-imprimir { display: none !important; }
+}
