@@ -3,6 +3,11 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v0.3.0 · M1 · Acceso por rol y gestión de usuarios
+
+Inicio de sesión con correo y contraseña (P01), middleware rol:..., policies por modelo
+(gerencia ve todo) y gestión de usuarios. Panel provisional mientras llega el M9.
+
 ## v0.2.0 · Base de datos: migraciones, enums, modelos y datos de prueba
 
 21 migraciones en el orden de las llaves foráneas: 18 tablas y 2 vistas de csg_gestion_mysql8.sql,
