@@ -3,6 +3,10 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v0.5.0 · M3 · Servicios y precios por tipo de vehículo
+
+P09 matriz servicio × tipo de vehículo, alta de servicios y tipos, PrecioService. (HU-11)
+
 ## v0.4.0 · M2 · Inventario por medida y gomas usadas con QR
 
 P03 inventario con búsqueda en vivo por ancho, perfil y rin y alerta bajo el mínimo; P05 gomas nuevas

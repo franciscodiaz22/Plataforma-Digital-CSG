@@ -31,6 +31,9 @@ Route::middleware(['auth', 'rol'])->group(function () {
         Route::get('/inventario/movimientos', Livewire\Inventario\HistorialMovimientos::class)->name('inventario.movimientos');
     });
 
+    // M3 · Servicios y precios
+    Route::get('/servicios', Livewire\Servicios\ServiciosYPrecios::class)->middleware('rol:GERENCIA')->name('servicios');
+
     // M1 · Usuarios
     Route::get('/usuarios', Livewire\Usuarios\GestionUsuarios::class)->middleware('rol:GERENCIA')->name('usuarios');
 });
