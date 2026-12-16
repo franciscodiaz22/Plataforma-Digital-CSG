@@ -3,6 +3,11 @@
 Cada commit es una versión (etiqueta `vX.Y.Z`). Los módulos (M1–M10) y las historias (HU) siguen
 [docs/ESTRUCTURA_CSG_Gestion.md](docs/ESTRUCTURA_CSG_Gestion.md).
 
+## v0.8.0 · M7 · Monitor de e-CF y contingencia
+
+Monitor con pendientes, rechazados y reintentos, ventas cerradas sin e-CF, aviso de contingencia y
+tarea programada que vuelve a encolar los pendientes cada 5 minutos. (HU-08)
+
 ## v0.7.0 · M4 · Clientes, vehículos y plan de flota
 
 P08 lista y ficha del cliente con vehículos, plan de flota (descuento 0 a 30 %, límite y días de crédito,

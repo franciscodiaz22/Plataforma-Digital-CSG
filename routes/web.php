@@ -49,11 +49,12 @@ Route::middleware(['auth', 'rol'])->group(function () {
     Route::get('/cotizaciones/{cotizacion}', Livewire\Cotizaciones\VerCotizacion::class)
         ->middleware('rol:GERENCIA,VENDEDOR,CAJERO')->name('cotizaciones.ver');
 
-    // M6 · Ventas y cobro
+    // M6 · Ventas y cobro · M7 e-CF
     Route::middleware('rol:GERENCIA,CAJERO')->group(function () {
         Route::get('/ventas', Livewire\Ventas\ListaVentas::class)->name('ventas');
         Route::get('/ventas/nueva', Livewire\Ventas\Mostrador::class)->name('ventas.nueva');
         Route::get('/ventas/{venta}/cobro', Livewire\Ventas\Cobro::class)->name('ventas.cobro');
+        Route::get('/ecf', Livewire\Ecf\MonitorEcf::class)->name('ecf');
     });
     Route::post('/ventas/{venta}/anular', AnularVentaController::class)->middleware('rol:GERENCIA')->name('ventas.anular');
 
